@@ -1,0 +1,53 @@
+* build_ANN
+create_ANN:
+
+
+* Preprocessing
+readindata: parameters, returns
+
+transform_dip:
+
+add_locfeat:
+
+add_az:
+
+add_midpoint:
+
+transform_data:
+
+* Model_plots
+plot_resid:
+
+obs_pre:
+
+plot_rawinputs:
+
+plot_outputs:
+
+* Base_models
+
+AbrahamsonEtAl2014 ASK
+
+CampbellBozorgnia2014  CB
+
+ChiouYoungs2014 CY
+
+BooreEtAl2014
+
+* Gridding func
+
+create_grid
+
+grid_data
+
+mean_grid
+
+save_gridded_targets
+
+grid_points
+
+avgpath_resid
+
+plot_counts
+
+gridded_plots

@@ -1,0 +1,16 @@
+Function scripts:
+•	preprocessing
+•	build_ANN
+•	model_plots
+•	base_models
+•	grid_func
+
+
+Model setup scripts:
+•	double_griddedANN- 2 ANNs, first 12 feature model, second gridded target residuals
+•	doubleANN-build a model that takes cybershake data, input to 12 feature ANN, input those residuals to a spatial ANN
+•	gridded_ANN- grids data targets, takes average,  and saves files
+•	gridded_features- grids record station locations, midpoints, and event locations and saves in csv, each record has three new features of cell location or id
+•	path resid- grids targets and takes the average per cell, multiplies each path through the average cell as a new feature “average path residual”
+•	shake_map – makes figures for comparing ANN predictions and base model prediction in space
+•	spatial_path_ANN- ANN with only lat,lon of station and event trained on residuals

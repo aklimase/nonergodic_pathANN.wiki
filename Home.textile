@@ -1,11 +1,11 @@
 Function scripts:
-* preprocessing
-* build_ANN
-* model_plots
-* base_gmpe
-* grid_funcs
-* readNGA
-* MergeNGA
+* preprocessing - reading in, formatting data, and transforming data for ANNs
+* build_ANN - build, compile, and train ANN and save model files and figures
+* model_plots - functions for plotting model residuals, observations and predictions vs. input features
+* base_gmpe - uses openquake to calculate average of 4 base gmpes (in ln(m/s2))
+* grid_funcs - create grid dataframes, grid values and save files, calculate average path term, plot grid of counts and values
+* readNGA - read and format NGA data, calculate targets (observed GM - base gmpe prediction)
+* MergeNGA - train/test split of NGA data, merge data and targets with cybershake training and testing
 
 Model setup scripts:
 * ANN_basemodel - ANN with only lat,lon of station and event trained on residuals
@@ -23,5 +23,5 @@ Model setup scripts:
 * run_trainedANN- load in pretrained model and make predictions for given dataset
 
 other
-* GMmap – makes figures for comparing ANN predictions and base model prediction in space
-* data_histograms - 
+* GMmap – makes two panel figures for comparing ANN predictions and base model prediction in space
+* data_histograms - histogram of targets for cybershake, NGA data observed GMs, NGA base predictions, and NGA targets (obs-predicted)

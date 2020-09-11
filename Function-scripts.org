@@ -314,22 +314,135 @@
 + gridded_counts: list of path counts per cell
 + period: list of target periods
 + lat: list of grid cell latitudes
-+ lon: list of gtrid cell longitudes
-+ evlon: list of event locations
-+ evlat: 
-+ sitelon: 
-+ sitelat: 
++ lon: list of grid cell longitudes
++ evlon: list of event longitudes
++ evlat:  list of event latitudes
++ sitelon:  list of site longitudes
++ sitelat:  list of site latitudes
 + folder_path: path for saving png files
  
 *Returns*
 + creates pngs of gridded counts per target period and normalized grid cell residual
 
 
+* readNGA.py
+
+** saveNGAtargets
+*Parameters*
++ filename: name of NGA file
+
+*Returns*
++ saves filtered data in csv
+
+** readindataNGA
+*Parameters*
++ filename: name of NGA file
++ n: number of model parameters
+
+*Returns*
++ nga_data1:  numpy array of nga features
++ nga_targets1: numpy array of nga targets
++ feature_names: list of feature names
 
 
+** add_locfeatNGA
++ add station and hypocenter lat, lon
+    
+*Parameters*
++ filename: name of NGA file
++ n: number of model parameters
+
+*Returns*
++ nga_data1:  numpy array of nga features
++ nga_targets1: numpy array of nga targets
++ feature_names: list of feature names
+
+** add_azNGA
++ add forward aziumth as feature
+
+*Parameters*
++ filename: name of NGA file
++ n: number of model parameters
+
+*Returns*
++ nga_data1:  numpy array of nga features
++ nga_targets1: numpy array of nga targets
++ feature_names: list of feature names
+
+** add_midpointNGA
++ add path midpoin lat, lon as feature
+
+*Parameters*
++ filename: name of NGA file
++ n: number of model parameters
+
+*Returns*
++ nga_data1:  numpy array of nga features
++ nga_targets1: numpy array of nga targets
++ feature_names: list of feature names
 
 
+* MergeNGA.py
+
+** mergeNGAdata_cells
+
++ Read in NGA data file, train test split and merge with cybershake data
++ includes the gridded cell locations as features
+
+*Parameters*
++ nametrain: path for cybershake training data csv
++ nametest: path for cybershake testing data csv
++ filenamenga: integer number of hidden layers
++ n: number of model input features
+
+*Returns*
++ train_data1: numpy array of training features
++ test_data1: numpy array of testing features
++ train_targets1: numpy array of training targets
++ test_targets1: numpy array of testing targets
++ feature_names: numpy array feature names
 
 
+** mergeNGAdata
++ Read in NGA data file, train test split and merge with cybershake data
+
+*Parameters*
++ nametrain: path for cybershake training data csv
++ nametest: path for cybershake testing data csv
++ filenamenga: integer number of hidden layers
++ n: number of model input features
+
+*Returns*
++ train_data1: numpy array of training features
++ test_data1: numpy array of testing features
++ train_targets1: numpy array of training features
++ test_targets1: numpy array of testing features
++ feature_names: numpy array feature names
+
+
+** mergeNGAcell
++ Read in NGA cell file, train test split and merge with cybershake cells
+
+*Parameters*
++ folder_pathmod: path for reading cell data csv
+
+*Returns*
++ train_data1: numpy array of training features
++ test_data1: numpy array of testing features
++ feature_names: numpy array feature names
+
+** ANN_gridpoints
++ ANN with cell locations as additional features
++ trained and tested with dataset including NGA data
+
+*Parameters*
++ folder_pathmod: path for saving files
++ epochs: number of training epochs
++ numlayers: integer number of hidden layers
++ units: array of number of units for hidden layers
+
+*Returns*
++ None.
++ creates ANN and saves model files and figures
 
 

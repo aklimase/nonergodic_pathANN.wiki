@@ -1,22 +1,27 @@
 Function scripts:
-•	preprocessing
-•	build_ANN
-•	model_plots
-•	base_models
-•	grid_func
+* preprocessing
+* build_ANN
+* model_plots
+* base_gmpe
+* grid_funcs
+* readNGA
+* MergeNGA
 
 Model setup scripts:
-• ANN_basemodel- ANN with only lat,lon of station and event trained on residuals
+* ANN_basemodel - ANN with only lat,lon of station and event trained on residuals
 
-• ANN_2step -build a model that takes cybershake data, input to 12 feature ANN, input those residuals to a spatial ANN
+* ANN_2step - build a model that takes cybershake data, input to 12 feature ANN, input those residuals to a spatial ANN
 
-• ANN_2step_avgcellfeatures- 2 ANNs, first base model, second gridded target residuals and cell locations as features
-cells as instances
+* ANN_2step_avgcellfeatures - 2 ANNs, first base model, second gridded target residuals and cell locations as features and cells as instances
 
-• ANN_avgpathterm- grids targets and takes the average per cell, multiplies each path through the average cell as a new feature “average path residual”
+* ANN_avgpathterm - grids targets and takes the average per cell, multiplies each path through the average cell as a new feature “average path residual”
 
-•	ANN_cell_locfeature- grids record station locations, midpoints, and event locations and saves in csv, each record has three (or 6) new features of cell location (lat,lon) or id
+* ANN_cell_locfeature - grids record station locations, midpoints, and event locations and saves in csv, each record has three (or 6) new features of cell location (lat,lon) or id
+
+* ANN_crossedfeatures - grids record station locations, midpoints, and event locations and saves in csv, each record has three (or 6) new features of cell location (lat,lon) or id
+
+* run_trainedANN- load in pretrained model and make predictions for given dataset
 
 other
-•	shake_map – makes figures for comparing ANN predictions and base model prediction in space
-•	base gmpes
+* GMmap – makes figures for comparing ANN predictions and base model prediction in space
+* data_histograms - 

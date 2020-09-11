@@ -1,53 +1,335 @@
-* build_ANN
-create_ANN:
+* build_ANN.py
+** create_ANN:   
++ build, compiles, and fits ANN model
++ saves trained model files with keras
++ saves error figure and model details text file
+    
+*Parameters*
++ x_train: 2d numpy array of transformed training data	
++ y_train: 2d numpy array of training targets
++ x_test: 2d numpy array of transformed testing data 
++ y_test: 2d numpy array of testing targets
++ feature_names: array or list of feature names
++ numlayers: integer for number of layers
++ units: list of hidden units per layer
++ epochs: integer number of epochs
++ transform_method: name of transformation method of model details file
++ folder_pathmod: path for saving png files and model detail text file
+    
+*Returns*
++ resid_train: array of observations - gmpe predictions for training data
++ resid_test: array of observations - gmpe predictions for testing data
++ pre_train: 2d array of model predictions for training data
++  pre_test: 2d array of model predictions for testing data
 
 
-* Preprocessing
-readindata: parameters, returns
 
-transform_dip:
 
-add_locfeat:
 
-add_az:
+* Preprocessing.py
+** readindata: 
++ takes training and testing files and creates numpy arrays formatted for Kyle's code
+    
+*Parameters*
++ nametrain: path of the training data file
++ nametest: path of the testing data file
++ n: number of input variables, corresponds to specific model
+    
+*Returns*
++ train_data1: numpy array of training features
++ test_data1: numpy array of testing features
++ train_targets1: numpy array of PSA of training data for 10 periods
++ test_targets1: numpy array of PSA of testing data for 10 periods
++ feature_names: numpy array feature names
 
-add_midpoint:
 
-transform_data:
+** transform_dip:
++ transforms cybershake dips and Rx
+    
+*Parameters*
++ dip: numpy array of cybershake fault dips
++ rx: numpy array of rx
+    
+*Returns*
++ transformed inputs as numpy arrays
 
-* Model_plots
-plot_resid:
+** add_locfeat:
++ takes training and testing arrays and adds station and hypocenter latitude and longitude
+    
+*Parameters*
++ train_data1: numpy array of training features
++ test_data1: numpy array of testing features
++ feature_names: numpy array feature names
+    
+*Returns*
++ train_data1: numpy array of training features
++ test_data1: numpy array of testing features
++ feature_names: numpy array feature names
 
-obs_pre:
+** add_az:
++ takes training and testing arrays and adds forward azimuth
+    
+*Parameters*
++ train_data1: numpy array of training features
++ test_data1: numpy array of testing features
++ feature_names: numpy array feature names
+    
+*Returns*
++ train_data1: numpy array of training features
++ test_data1: numpy array of testing features
++ feature_names: numpy array feature names
 
-plot_rawinputs:
+** add_midpoint:
++ takes training and testing arrays and adds forward azimuth
+    
+*Parameters*
++ train_data1: numpy array of training features
++ test_data1: numpy array of testing features
++ feature_names: numpy array feature names
+    
+*Returns*
++ train_data1: numpy array of training features
++ test_data1: numpy array of testing features
++ feature_names: numpy array feature names
 
-plot_outputs:
 
-* Base_models
+** transform_data:
++ uses a sklearn transformation function to transform data for the ANN and creates hisogram of transformed variables
++ transform_method = 'Norm' is custom normalization functions
+    
+*Parameters*
++ transform_method: name of transformation function (ex. Normalizer(), StandardScaler())
++ train_data1: numpy array of training data
++ test_data1: numpy array of testing data
++ train_targets1: numpy array of training targets
++ test_targets1: numpy array of testing targets
++ feature_names: numpy array of feature names for histogram names
++ folder_path: path to save histogram as .pngs
+    
+*Returns*
++ x_train: numpy array of transformed training data
++ y_train: numpy array of training targets
++ x_test: numpy array of transformed testing data 
++ y_test: numpy array of testing targets
++ x_range: 2D list of min, max for all transformed training features
++ x_train_raw: numpy array of untransformed train data
++ x_test_raw: numpy array of untransformed test data
 
-AbrahamsonEtAl2014 ASK
 
-CampbellBozorgnia2014  CB
+* Model_plots.py
+** plot_resid:
++ creates plots of mean and standard devations of training and testing
+    
+*Parameters*
++ resid: array of observations - gmpe predictions for training data
++ resid_test: array of observations - gmpe predictions for testing data
++ folder_path: path for saving png files
 
-ChiouYoungs2014 CY
+*Returns*
++ creates pngs of standard deviation of residuals and average of residuals
 
-BooreEtAl2014
+** obs_pre:
++ creates scatterplots of observed ground motion residuals vs. model predicted ground motion data for training and testing data
+    
+*Parameters*
++ y_train: 2d numpy array of observed ground motion residuals for training data
++ y_test: 2d numpy array of observed ground motion residuals for testing data
++ pre: numpy array of model predictions for training data
++ pre_test: numpy array of model predictions for testing data
++ period: list of periods 
++ folder_path: path for saving png files
+    
+*Returns*
++ creates png scatterplots of observed ground motions vs. predicted for each period
 
-* Gridding func
+** plot_rawinputs:
++ plots model predictions vs. raw (untransformed) input features
+    
+*Parameters*
++ x_raw: numpy array of untransformed data
++ mean_x_test_allT: 2d array of model predictions for data
++ y: 2d array numpy array of targets
++ feature_names: array or list of feature names
++ period: list of periods
++ folder_path: path for saving png files
 
-create_grid
+*Returns*
++ creates png scatterplots of predicted ground motions vs. each input feature (before transformation)
 
-grid_data
 
-mean_grid
 
-save_gridded_targets
+** plot_outputs:
++ makes figure of model predictions and observations
+    
+*Parameters*
++ folder_path: path for saving png files
++ mean_x_test_allT: 2d array of model predictions for testing data
++ predict_epistemic_allT: 2d array of modeling training episteic uncertainty
++ mean_x_train_all: 2d array of model predictions for training data
++ predict_epistemic_train_allT:  2d array of model predictions for training data
++ x_train: numpy array of transformed training data
++ y_train: numpy array of observed ground motion residuals for training data
++ y_test: numpy array of observed ground motion residuals for testing data
++ x_test: numpy array of transformed testing data 
++ Rindex: index in trainind data for distance feature
++ period: list of periods
++ feature_names: array or list of feature names
+    
+*Returns*
++ creates png scatterplots per period: 
+        -  predicted ground motion residuals with epistemic uncertainty vs. distance
+        - predicted ground motions residuals with epistemic uncertainty vs. normalized distance
+        - observed ground motions residuals with epistemic uncertainty vs. normalized distance
+        - histograms of model residuals (observed - predicted residuals)
 
-grid_points
 
-avgpath_resid
+* base_gmpe.py
+** gmpe_avg:
++ transforms cybershake dips and Rx
+    
+*Parameters*
++ ztest: 2d numpy array of 12 feature data
+    
+*Returns*
++ model_avg: average of base model predictions in ln m/s2
 
-plot_counts
+* grid_funcs.py
 
-gridded_plots
+** create_grid
++ creates a dataframe with grid polygon objects and grid midpoint latitude and longitude
+    
+*Parameters*
++ latmin: float minimum value of grid latitude, default 32 N
++ latmax: float maximum value of grid latitude, default 37.5 N
++ lonmin: float minimum value of grid longitude, default -121 W
++ lonmax: float maximum value of grid longitude, default -115.5 W
++ dx: float grid spacing in degrees default is 0.05.
+
+*Returns*
++ df: pandas dataframe of shapely polgons and midpoint of each grid cell in lat, lon
++ lon: 1D numpy array of longitude grid vertices
++ lat: 1D numpy array of latitude grid vertices
+
+** create_grid_square
++ data frame with varying dx and dy
+    
+*Parameters*
++ latmin: float minimum value of grid latitude, default 32 N
++ latmax: float maximum value of grid latitude, default 37.5 N
++ lonmin: float minimum value of grid longitude, default -121 W
++ lonmax: float maximum value of grid longitude, default -115.5 W
++ dx: float grid spacing in degrees default is 0.24.
++ dy: float grid spacing in degrees default is 0.2.
+
+*Returns*
++ df: pandas dataframe of shapely polgons and midpoint of each grid cell in lat, lon
++ lon: 1D numpy array of longitude grid vertices
++ lat: 1D numpy array of latitude grid vertices
+
+** grid_data
++ list of normalized target values per cell (normalized target = target/path length)
++ returns grid parameters as lists
+    
+*Parameters*
++ train_data1: numpy array of training data for gridding
++ train_targets1: numpy array of testing targets for gridding
++ df: pandas dataframe of shapely polgons and midpoint of each grid cell in lat, lon
++ nsamples: number of samples to randomly choose (for fast testing)
+    
+*Returns*
++ hypoR: numpy array of hypocentral distance for sample
++ sitelat: numpy array of site latitude for sample
++ sitelon: numpy array of site longitude for sample
++ evlat: numpy array of event latitude for sample
++ evlon: numpy array of event longitude for sample
++ target: numpy array of targets for sample
++ gridded_targetsnorm_list: 2D list of targets normalized by path length and multiplied by distance per cell
++ gridded_counts: list of path counts per grid cell
+
+
+** mean_grid
++ saves gridded counts and gridded normalized target mean to a csv
+    
+*Parameters*
++ gridded_targetsnorm_list: 2D list of targets normalized by path length and multiplied by distance per cell
++ gridded_counts: list of path counts per grid cell
++ df: pandas dataframe of shapely polgons and midpoint of each grid cell in lat, lon
++ folder_path: path for saving csv files
++ name: string for name of csv file (ie training or testing)
+
+*Returns*
++ griddednorm_mean: array of average normalized target per cell
+
+** save_gridded_targets
+*Parameters*
++ griddednorm_mean: array of average normalized target per cell for training data
++ griddednorm_mean_test: array of average normalized target per cell for testing data
++ gridded_counts: list of path counts per grid cell for training data
++ gridded_counts_test: list of path counts per grid cell for testing data
++ df: pandas dataframe of shapely polgons and midpoint of each grid cell in lat, lon
++ folder_path: path for saving csv files
+
+*Returns*
++ saves gridded value csv file
+
+** grid_points
++ for each record saves grid numbers and midpoint locations for event, midpoint, and station cells to csvs
+    
+*Parameters*
++ data: numpy array of data
++ df: pandas dataframe of shapely polgons and midpoint of each grid cell in lat, lon
++ name: string for name of csv file (ie training or testing)
++ folder_path: path for saving csv files
+
+*Returns*
++ saves 3 gridded value csv file
+
+** avgpath_resid
++ loops through each record and multiplies average normalized target per cell by path length in each cell
+    
+*Parameters*
++ df: pandas dataframe of shapely polgons and midpoint of each grid cell in lat, lon
++ folder_path: path for saving csv files
++ savename: string for name of csv file (ie training or testing)
+
+*Returns*
++ path_target_sum: list of sum of path length per cell * average normalized target per cell
++ saves path target sum per record in a csv
+
+** plot_counts
+*Parameters*
++ gridded_counts: list of path counts per grid cell for training data
++ data: numpy array of data
++ name: string for name of png file (ie training or testing)
++ folder_path: path for saving png files
+
+*Returns*
++ creates pngs of gridded counts per target period
+
+** gridded_plots
++ plots average normalized residuals for each cell and counts of paths per cell
+    
+*Parameters*
++ griddednorm_mean: list of gridded normalized residuals
++ gridded_counts: list of path counts per cell
++ period: list of target periods
++ lat: list of grid cell latitudes
++ lon: list of gtrid cell longitudes
++ evlon: list of event locations
++ evlat: 
++ sitelon: 
++ sitelat: 
++ folder_path: path for saving png files
+ 
+*Returns*
++ creates pngs of gridded counts per target period and normalized grid cell residual
+
+
+
+
+
+
+
+
+
+
